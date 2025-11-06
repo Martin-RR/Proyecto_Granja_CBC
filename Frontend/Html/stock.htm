@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestión de Inventario | Granja CBC SENA</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background: #2a9df4;
+      color: white;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+    }
+    #logo-cbc {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid white;
+    }
+    header h1 {
+      flex-grow: 1;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    #btnLogout {
+      background: #ff4d4f;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #btnLogout:hover {
+      background: #e04444;
+    }
+
+    main.container {
+      max-width: 900px;
+      margin-top: 2rem;
+      margin-bottom: 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgb(0 0 0 / 0.1);
+    }
+
+    #form_stock section {
+      margin-bottom: 3rem;
+    }
+
+    #form-title {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #343a40;
+      text-align: center;
+    }
+
+    form#formProducto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+      align-items: center;
+    }
+
+    form#formProducto label {
+      grid-column: span 2;
+      font-weight: 600;
+      color: #495057;
+      margin-top: 0.5rem;
+    }
+
+    form#formProducto input[type="text"],
+    form#formProducto input[type="number"],
+    form#formProducto input[type="date"],
+    form#formProducto select {
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+      border: 1.5px solid #ced4da;
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    form#formProducto input:focus,
+    form#formProducto select:focus {
+      outline: none;
+      border-color: #2a9df4;
+      box-shadow: 0 0 6px rgba(42, 157, 244, 0.5);
+    }
+
+    /* El input hidden no necesita estilo */
+
+    form#formProducto button {
+      grid-column: span 2;
+      padding: 0.7rem 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background-color: #2a9df4;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgb(42 157 244 / 0.5);
+      transition: background-color 0.3s ease;
+    }
+    form#formProducto button:hover {
+      background-color: #2374d6;
+    }
+
+    /* Grid para productos */
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .stock-item {
+      background: #f1f3f5;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.3s ease;
+    }
+    .stock-item:hover {
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
+    }
+    .stock-item img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+    }
+    .stock-item h4 {
+      margin: 0 0 0.5rem 0;
+      color: #212529;
+      font-weight: 700;
+    }
+    .stock-item p {
+      margin: 0.3rem 0;
+      color: #495057;
+      font-size: 0.9rem;
+    }
+    .stock-item .btn-group {
+      margin-top: auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="../../Backend/static/img/logo.jpg" alt="Logo Granja CBC" id="logo-cbc" />
+  <h1>Gestión de Inventario - Administrador</h1>
+  <button id="btnLogout" type="button" aria-label="Cerrar sesión">Cerrar sesión</button>
+</header>
+
+<main class="container">
+  <div id="form_stock">
+    <!-- FORMULARIO -->
+    <section>
+      <h3 id="form-title">Editar/Agregar Producto</h3>
+      <form id="formProducto" novalidate>
+        <input type="hidden" name="id" id="id" />
+
+        <input type="text" name="nombre" id="nombre" placeholder="Nombre del producto" required />
+
+        <input type="number" name="precio" id="precio" placeholder="Precio" step="0.01" min="0" required />
+
+        <select name="id_categorias" id="id_categorias" required>
+          <option value="" disabled selected>Selecciona categoría</option>
+        </select>
+
+        <input type="number" name="stock" id="stock" placeholder="Stock inicial" min="0" required />
+
+        <select name="unidades_id" id="unidades_id" required>
+          <option value="" disabled selected>Selecciona unidad</option>
+        </select>
+
+        <input type="text" name="imagen_url" id="imagen_url" placeholder="Nombre archivo imagen" />
+
+        <label for="fecha_ingreso">Fecha de ingreso:</label>
+        <input type="date" name="fecha_ingreso" id="fecha_ingreso" required />
+
+        <label for="fecha_vencimiento">Fecha de vencimiento:</label>
+        <input type="date" name="fecha_vencimiento" id="fecha_vencimiento" required />
+
+        <button type="submit">Guardar</button>
+      </form>
+    </section>
+
+    <!-- LISTA DE PRODUCTOS -->
+    <section>
+      <h3>Productos Registrados</h3>
+      <div class="stock-grid"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Scripts -->
+<script type="module" src="../Javascript/Stock.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

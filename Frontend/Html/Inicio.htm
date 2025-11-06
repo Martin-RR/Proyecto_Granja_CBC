@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <title>Granja CBC SENA | Iniciar sesión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3da35d 0%, #2e7d32 100%);
+      color: #333;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 2rem 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #3da35d;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-control {
+      border: 2px solid #dcdcdc;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #3da35d;
+      box-shadow: 0 0 8px rgba(61, 163, 93, 0.3);
+    }
+
+    .btn-primary {
+      background-color: #3da35d;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #2e7d32;
+      transform: scale(1.03);
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .card a {
+      color: #3da35d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card a:hover {
+      color: #2e7d32;
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: #f1f1f1;
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="w-100 d-flex flex-column align-items-center justify-content-center">
+    <h1>Bienvenido a la Granja CBC SENA</h1>
+
+    <div class="container">
+      <!-- Login -->
+      <section class="card p-4">
+        <h2>Inicio de sesión</h2>
+        <form id="loginForm">
+          <div class="mb-3">
+            <input type="email" class="form-control" id="log_email" name="email" placeholder="Correo electrónico" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" class="form-control" id="log_password" name="clave" placeholder="Contraseña" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+        </form>
+        <p class="text-center mt-3">¿No tienes cuenta? <a href="registro.htm">Registrarse</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Granja CBC SENA - Proyecto formativo del SENA
+  </footer>
+
+  <script type="module" src="../Javascript/Login_Registro.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

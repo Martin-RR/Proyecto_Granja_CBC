@@ -1,0 +1,6 @@
+Flask
+flask-cors
+pymysql
+bcrypt
+flasgger
+Flask-JWT-Extended

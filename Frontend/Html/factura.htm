@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Factura | Granja CBC SENA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f6f8f5;
+      font-family: 'Poppins', sans-serif;
+      color: #2d2d2d;
+    }
+
+    header {
+      background-color: #3da35d;
+      color: white;
+      padding: 1.2rem;
+      text-align: center;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header img {
+      width: 70px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 3rem auto;
+      background: white;
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #3da35d;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .info {
+      background-color: #f0f9f1;
+      border-left: 4px solid #3da35d;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .info p {
+      margin: 0.4rem 0;
+      font-size: 1rem;
+    }
+
+    .table {
+      margin-top: 1rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table thead {
+      background-color: #3da35d;
+      color: white;
+    }
+
+    .table tbody tr:nth-child(even) {
+      background-color: #f9fdf9;
+    }
+
+    .total {
+      text-align: right;
+      margin-top: 1.5rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .btn-print {
+      background-color: #3da35d;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn-print:hover {
+      background-color: #2e7d32;
+      transform: scale(1.05);
+    }
+
+    .actions button:last-child {
+      background-color: #6c757d;
+      color: white;
+      border: none;
+      margin-left: 0.7rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .actions button:last-child:hover {
+      background-color: #5a6268;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.5rem 0;
+      background-color: #3da35d;
+      color: white;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      font-size: 0.9rem;
+    }
+
+    .gracias {
+      text-align: center;
+      color: #3da35d;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 1rem;
+        margin: 1rem;
+      }
+      .table th, .table td {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="../../Backend/static/img/logo.jpg" alt="Logo Granja CBC" />
+    <h1>Granja Autosostenible CBC SENA</h1>
+  </header>
+
+  <main>
+    <h2>Factura de compra</h2>
+
+    <div class="info">
+      <p><strong>Cliente:</strong> <span id="nombreUsuario">Cargando...</span></p>
+      <p><strong>Fecha y hora:</strong> <span id="fechaHora"></span></p>
+    </div>
+
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio unitario</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Aquí van los productos -->
+      </tbody>
+    </table>
+
+    <div class="total">
+      <!-- Aquí va el total -->
+    </div>
+
+    <p class="gracias">¡Gracias por tu compra! 🌱</p>
+
+    <div class="actions center">
+      <button onclick="window.print()" class="btn-print">🖨️ Imprimir factura</button>
+      <button onclick="window.location.href='../Html/productos.htm'">Inicio</button>
+    </div>
+  </main>
+
+  <footer>
+    Gracias por apoyar la formación agropecuaria.<br>
+    &copy; 2025 Granja CBC SENA - Proyecto formativo del SENA.<br>
+    Contacto: cbc-sena@agro.edu.co | Tel: (123) 456-7890
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../Javascript/factura.js"></script>
+</body>
+</html>
